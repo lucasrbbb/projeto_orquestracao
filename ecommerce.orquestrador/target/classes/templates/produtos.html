@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Produtos</title>
+
+    <style>
+      .container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .card {
+        border: 1px solid #ccc;
+        padding: 15px;
+        width: 250px;
+        border-radius: 8px;
+        text-align: center;
+        box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .card img {
+        width: 200px;
+        height: auto;
+      }
+
+      .btn-comprar {
+        margin-top: 10px;
+        padding: 12px;
+        width: 100%;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .btn-comprar:hover {
+        background-color: #218838;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Catálogo de Produtos</h1>
+
+    <div class="container">
+      <div class="card" th:each="p : ${produtos}">
+        <img th:src="${p.urlImagem}" alt="Produto" />
+
+        <h3 th:text="${p.nome}"></h3>
+
+        <p>Preço: R$ <span th:text="${p.preco}"></span></p>
+
+        <p>Estoque: <span th:text="${p.quantidadeEmEstoque}"></span></p>
+
+        <!-- BOTÃO DE COMPRA -->
+        <form th:action="@{/comprar}" method="post">
+          <input type="hidden" name="id" th:value="${p.id}" />
+          <button type="submit" class="btn-comprar">Comprar</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
